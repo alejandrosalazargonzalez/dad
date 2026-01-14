@@ -26,7 +26,11 @@ class _PreventErrorExampleState extends State {
 
   void checkText(String text) {
     setState(() {
-      isValid = true;
+      if (text.isNotEmpty) {
+        isValid = true;
+      } else {
+        isValid = false;
+      }
     });
   }
 
@@ -47,17 +51,14 @@ class _PreventErrorExampleState extends State {
           mainAxisSize: MainAxisSize.min,
           children: [
             TextField(
-              onChanged: ______________,
+              onChanged: checkText,
               decoration: const InputDecoration(
                 labelText: 'Escribe un mensaje',
               ),
             ),
             const SizedBox(height: 20),
 
-            ElevatedButton(
-              onPressed: ____________________,
-              child: const Text('Enviar'),
-            ),
+            ElevatedButton(onPressed: isValid ? sendData : null, child: const Text('Enviar')),
 
             const SizedBox(height: 20),
 
